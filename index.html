@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giraffe — Meetings that write themselves</title>
+  <meta name="description" content="Giraffe is your AI meeting sidekick. It records, transcribes, translates and rewrites clean meeting notes while you talk." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#studio">Skip to live demo</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav-wrap">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Giraffe home">
+        <img src="assets/logo-mark.svg" alt="" class="brand-mark" />
+        <span class="brand-word">giraffe</span>
+        <span class="brand-tag">beta</span>
+      </a>
+      <div class="nav-links">
+        <a href="#studio">Live demo</a>
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+      </div>
+      <a href="#studio" class="btn btn-small btn-primary">Open the app</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Your AI meeting sidekick
+        </span>
+        <h1>Meetings that<br /><span class="highlight">write themselves.</span></h1>
+        <p class="lede">
+          Giraffe sits in on your calls, records every word, translates on the fly and
+          rewrites the notes while you're still talking. You stay present — Giraffe keeps up.
+        </p>
+        <div class="hero-actions">
+          <a href="#studio" class="btn btn-primary btn-large">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 9a1 1 0 1 1 2 0 5 5 0 0 0 10 0 1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.07A7 7 0 0 1 5 12Z"/></svg>
+            Try the live demo
+          </a>
+          <a href="#how" class="btn btn-ghost btn-large">See how it works</a>
+        </div>
+        <ul class="hero-stats" aria-label="Highlights">
+          <li><strong>14</strong><span>languages translated</span></li>
+          <li><strong>~4s</strong><span>to first live note</span></li>
+          <li><strong>0</strong><span>notes typed by you</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-label="Giraffe mascot wearing a headset">
+        <div class="blob"></div>
+        <span class="float-chip chip-listen"><span class="pulse-dot"></span> Listening live</span>
+        <span class="float-chip chip-translate">🌍 Translating</span>
+        <span class="float-chip chip-notes">📝 Writing notes</span>
+        <img class="mascot" src="assets/mascot.svg" alt="Giraffe mascot wearing a headset, smiling" />
+        <div class="speech-bubble">
+          I'll take the notes —
+          <em>you take the credit!</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAIN APP DEMO ============ -->
+    <section class="studio-section container" id="studio">
+      <div class="section-head">
+        <span class="kicker">Live demo</span>
+        <h2>The studio</h2>
+        <p>Hit record and watch the transcript and notes build themselves in real time.</p>
+      </div>
+
+      <div class="app-shell" id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="App navigation">
+          <div class="side-brand">
+            <img src="assets/logo-mark.svg" alt="" />
+            <span>giraffe</span>
+          </div>
+          <nav class="side-nav">
+            <button class="side-item is-active" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 9a1 1 0 1 1 2 0 5 5 0 0 0 10 0 1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.07A7 7 0 0 1 5 12Z"/></svg>
+              Recorder
+            </button>
+            <button class="side-item" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm4 4a1 1 0 0 0 0 2h8a1 1 0 1 0 0-2H8Zm0 4a1 1 0 0 0 0 2h8a1 1 0 1 0 0-2H8Zm0 4a1 1 0 0 0 0 2h4a1 1 0 1 0 0-2H8Z"/></svg>
+              Transcript
+            </button>
+            <button class="side-item" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5Zm3 5h8v2H8V8Zm0 4h8v2H8v-2Zm0 4h5v2H8v-2Z"/></svg>
+              Notes
+            </button>
+            <button class="side-item" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 15.93A8 8 0 0 1 4 10c0-.62.07-1.22.2-1.8L9 13.2v1a2 2 0 0 0 2 2v1.73Zm5.9-2.19A2 2 0 0 0 15 14h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V6h2a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v3.74Z"/></svg>
+              Translations
+            </button>
+            <button class="side-item" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 1 0 9 9 1 1 0 0 0-1-1h-1a7 7 0 1 1-7-7V5a1 1 0 0 0 0-2Zm1 2.06A7 7 0 0 1 18.94 10H14a1 1 0 0 1-1-1V5.06Z"/></svg>
+              History
+            </button>
+          </nav>
+          <div class="side-card">
+            <strong>Giraffe Pro</strong>
+            <span>Unlimited meetings &amp; team notes.</span>
+            <button type="button" class="btn btn-small btn-light">Upgrade</button>
+          </div>
+        </aside>
+
+        <!-- App main -->
+        <div class="app-main">
+          <header class="app-top">
+            <div class="meeting-title">
+              <div class="title-row">
+                <h3>Q4 Product Sync</h3>
+                <span class="status-pill" id="statusPill"><span class="pulse-dot"></span> Ready</span>
+              </div>
+              <p>Today · 10:00 – 11:00</p>
+            </div>
+            <div class="attendees" aria-label="Attendees">
+              <span class="avatar av-maya">M</span>
+              <span class="avatar av-daniel">D</span>
+              <span class="avatar av-priya">P</span>
+              <span class="attendees-more">+2</span>
+            </div>
+          </header>
+
+          <div class="app-grid">
+            <!-- Recorder card -->
+            <section class="card recorder-card" aria-label="Recorder">
+              <div class="recorder-top">
+                <div>
+                  <span class="card-label">Meeting recorder</span>
+                  <div class="timer" id="timer">00:00</div>
+                </div>
+                <span class="live-badge" id="liveBadge"><span class="live-dot"></span> Idle</span>
+              </div>
+
+              <div class="wave-wrap">
+                <canvas id="wave" aria-hidden="true"></canvas>
+              </div>
+
+              <div class="recorder-controls">
+                <button class="rec-btn" id="recBtn" type="button" aria-label="Start recording">
+                  <svg class="icon-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 9a1 1 0 1 1 2 0 5 5 0 0 0 10 0 1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.07A7 7 0 0 1 5 12Z"/></svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5a1 1 0 0 0-1 1v12a1 1 0 1 0 2 0V6a1 1 0 0 0-1-1Zm8 0a1 1 0 0 0-1 1v12a1 1 0 1 0 2 0V6a1 1 0 0 0-1-1Z"/></svg>
+                </button>
+                <div class="rec-controls-text">
+                  <strong id="recTitle">Ready when you are</strong>
+                  <span id="recHint">Click the mic to start the demo meeting.</span>
+                </div>
+                <button class="btn btn-small btn-ghost" id="stopBtn" type="button" disabled>End meeting</button>
+              </div>
+
+              <div class="lang-row">
+                <label class="lang-field">
+                  <span>Speaking</span>
+                  <select id="sourceLang" aria-label="Source language">
+                    <option value="en" selected>English</option>
+                    <option value="af">Afrikaans</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                  </select>
+                </label>
+                <button class="swap-btn" id="swapBtn" type="button" aria-label="Swap languages" title="Swap languages">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10l-2.3-2.3a1 1 0 0 1 1.4-1.4l4 4a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.4-1.4L17 9H7a1 1 0 1 1 0-2Zm10 8H7l2.3 2.3a1 1 0 0 1-1.4 1.4l-4-4a1 1 0 0 1 0-1.4l4-4a1 1 0 0 1 1.4 1.4L7 13h10a1 1 0 1 1 0 2Z"/></svg>
+                </button>
+                <label class="lang-field">
+                  <span>Translate to</span>
+                  <select id="targetLang" aria-label="Target language">
+                    <option value="af" selected>Afrikaans</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="off">No translation</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="mascot-tip" id="mascotTip" aria-live="polite">
+                <img src="assets/mascot.svg" alt="" />
+                <p id="tipText">Hi! I'm Giraffe. Press record and I'll start listening.</p>
+              </div>
+            </section>
+
+            <!-- Live notes card -->
+            <section class="card notes-card" aria-label="Live meeting notes">
+              <div class="notes-head">
+                <div>
+                  <span class="card-label">Live notes</span>
+                  <h4>Meeting summary</h4>
+                </div>
+                <span class="ai-chip" id="aiChip"><span class="sparkle">✦</span> Waiting</span>
+              </div>
+
+              <div class="notes-body" id="notesBody">
+                <div class="notes-empty" id="notesEmpty">
+                  <div class="empty-lines"><span></span><span></span><span></span></div>
+                  <p>Notes will rewrite themselves here as your meeting unfolds.</p>
+                </div>
+                <div class="note-group" data-group="summary" hidden>
+                  <h5>Summary</h5>
+                  <ul id="summaryList"></ul>
+                </div>
+                <div class="note-group" data-group="decisions" hidden>
+                  <h5>Decisions</h5>
+                  <ul id="decisionsList"></ul>
+                </div>
+                <div class="note-group" data-group="actions" hidden>
+                  <h5>Action items</h5>
+                  <ul class="actions-list" id="actionsList"></ul>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Transcript card -->
+          <section class="card transcript-card" aria-label="Live transcript">
+            <div class="transcript-head">
+              <div>
+                <span class="card-label">Live transcript</span>
+                <h4>What's being said</h4>
+              </div>
+              <div class="transcript-tools">
+                <span class="lang-pair" id="langPair">EN → AF</span>
+                <button class="btn btn-small btn-ghost" id="clearBtn" type="button">Clear</button>
+              </div>
+            </div>
+            <div class="transcript-body" id="transcriptBody" aria-live="polite">
+              <div class="transcript-empty" id="transcriptEmpty">
+                <img src="assets/logo-mark.svg" alt="" />
+                <p>Nothing yet — the conversation will appear here, line by line, with live translation.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how-section" id="how">
+      <div class="container how-grid">
+        <div class="how-art">
+          <div class="how-blob"></div>
+          <img src="assets/hero-scene.svg" alt="Giraffe sitting at a desk with a microphone, surrounded by speech bubbles and note cards" />
+        </div>
+        <div class="how-copy">
+          <span class="kicker">How it works</span>
+          <h2>From hello to<br />done, in one tap.</h2>
+          <ol class="steps">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <h3>Press record</h3>
+                <p>Giraffe joins the room, listens in real time and separates every speaker automatically.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <h3>Talk normally</h3>
+                <p>Every line is transcribed live and translated into the language you pick — no extra setup.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <h3>Watch notes appear</h3>
+                <p>Summaries, decisions and action items rewrite themselves while the meeting is still going.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="features-section container" id="features">
+      <div class="section-head">
+        <span class="kicker">Why Giraffe</span>
+        <h2>Tall neck. Short work.</h2>
+        <p>Everything a busy assistant needs to keep meetings moving and everyone speaking the same language.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon fi-gold">🎙️</div>
+          <h3>Records every word</h3>
+          <p>Crystal-clear capture with speaker labels, timestamps and automatic noise clean-up.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon fi-teal">✨</div>
+          <h3>Notes that rewrite live</h3>
+          <p>No waiting for the call to end. Summaries, decisions and action items appear as you speak.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon fi-coral">🌍</div>
+          <h3>Translates on the fly</h3>
+          <p>Follow every conversation in your language with instant, side-by-side translations.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon fi-sky">📤</div>
+          <h3>Share anywhere</h3>
+          <p>Export clean notes to email, Slack, Notion or PDF before you've even stood up.</p>
+        </article>
+      </div>
+
+      <div class="languages-strip" aria-label="Supported languages">
+        <span class="strip-label">Speaks your team's language</span>
+        <div class="lang-pills">
+          <span>English</span><span>Afrikaans</span><span>Español</span><span>Français</span>
+          <span>Deutsch</span><span>Português</span><span>isiZulu</span><span>Sesotho</span>
+          <span>Nederlands</span><span>Italiano</span><span>Polski</span><span>+3 more</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta-section container">
+      <div class="cta-card">
+        <div class="cta-copy">
+          <h2>Stop typing. Start listening.</h2>
+          <p>Give Giraffe a seat in your next meeting and walk away with notes you actually want to read.</p>
+          <form class="cta-form" id="waitlistForm">
+            <label class="sr-only" for="email">Work email</label>
+            <input id="email" type="email" placeholder="you@company.com" required />
+            <button type="submit" class="btn btn-dark">Join the waitlist</button>
+          </form>
+          <p class="form-note" id="formNote" aria-live="polite">Early access opens soon. No spam — pinky promise.</p>
+        </div>
+        <img class="cta-mascot" src="assets/mascot.svg" alt="" />
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-brand">
+      <img src="assets/logo-mark.svg" alt="" />
+      <span>giraffe</span>
+    </div>
+    <p>© 2026 Giraffe. Front-end concept preview.</p>
+    <div class="footer-links">
+      <a href="#studio">Demo</a>
+      <a href="#features">Features</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
