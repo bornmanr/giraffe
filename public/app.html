@@ -10,8 +10,32 @@
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="/app-world.css" />
 </head>
 <body class="app-body">
+  <div class="app-savanna" aria-hidden="true">
+    <div class="app-sun"></div>
+    <div class="app-cloud ac1"></div>
+    <div class="app-cloud ac2"></div>
+    <div class="app-cloud ac3"></div>
+    <div class="app-tree">
+      <div class="at-canopy at-a"></div>
+      <div class="at-canopy at-b"></div>
+      <div class="at-canopy at-c"></div>
+      <div class="at-trunk"></div>
+    </div>
+    <div class="app-hill ah-back"></div>
+    <div class="app-hill ah-front"></div>
+    <div class="app-meadow">
+      <span class="af af1">🌼</span>
+      <span class="af af2">🌷</span>
+      <span class="af af3">🌻</span>
+      <span class="af af4">🌼</span>
+      <span class="af af5">🌷</span>
+      <span class="af af6">🌼</span>
+    </div>
+  </div>
+
   <div class="app-shell app-full" id="app">
     <!-- Sidebar -->
     <aside class="sidebar" aria-label="App navigation">
@@ -100,7 +124,10 @@
                 <strong id="recTitle">Ready when you are</strong>
                 <span id="recHint">Click the mic to start a new meeting.</span>
               </div>
-              <button class="btn btn-small btn-ghost" id="stopBtn" type="button" disabled>End meeting</button>
+              <div class="rec-actions">
+                <button class="btn btn-small btn-ghost cancel-btn" id="cancelBtn" type="button" disabled>Cancel</button>
+                <button class="btn btn-small btn-ghost" id="stopBtn" type="button" disabled>End meeting</button>
+              </div>
             </div>
 
             <label class="capture-option" id="captureOptionLabel" for="shareAudio">
@@ -125,20 +152,26 @@
               <label class="lang-field">
                 <span>Translate to</span>
                 <select id="targetLang" aria-label="Target language">
-                  <option value="af" selected>Afrikaans</option>
-                  <option value="en">English</option>
+                  <option value="af">Afrikaans</option>
+                  <option value="en" selected>English</option>
                 </select>
               </label>
             </div>
 
-            <div class="mascot-tip" id="mascotTip" aria-live="polite">
+            <div class="mascot-stage" id="mascotTip" aria-live="polite">
+              <div class="mascot-bubble">
+                <span class="bubble-label">Giraffe says</span>
+                <p id="tipText">Hi! I'm Giraffe. Press record and I'll start listening.</p>
+              </div>
               <div class="mascot-mini" id="mascotMini" data-state="idle">
-                <img src="/assets/mascot-face.svg" alt="" />
+                <img src="/assets/mascot-animated.svg" alt="" />
                 <span class="mini-effects" aria-hidden="true">
                   <i></i><i></i><i></i><i></i>
                 </span>
               </div>
-              <p id="tipText">Hi! I'm Giraffe. Press record and I'll start listening.</p>
+              <div class="stage-grass" aria-hidden="true"></div>
+              <span class="stage-flower sf1" aria-hidden="true">🌼</span>
+              <span class="stage-flower sf2" aria-hidden="true">🌷</span>
             </div>
           </section>
 
@@ -218,7 +251,7 @@
           <div class="history-detail-wrap">
             <div class="card meeting-detail-card" id="meetingDetail" hidden></div>
             <div class="card detail-placeholder" id="detailEmpty">
-              <img src="assets/logo-mark.svg" alt="" />
+              <img src="/assets/mascot-face.svg" alt="" />
               <p>Pick a meeting from the list to see its notes, transcript, audio and share link.</p>
             </div>
           </div>

@@ -837,3 +837,13 @@
 .toast { background: #5E4630; }
 
 .mascot-tip p { padding-left: 8px; }
+
+/* Recorder actions: Cancel + End meeting */
+.rec-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.rec-actions .btn { margin-left: 0; }
+.cancel-btn { color: var(--coral-deep); }
+.cancel-btn:hover:not(:disabled) { border-color: #FFB59A; background: #FFF1E6; }
+@media (max-width: 620px) {
+  .recorder-controls .rec-actions { width: 100%; justify-content: flex-end; }
+  .recorder-controls .rec-actions .btn { margin-left: 0; }
+}
