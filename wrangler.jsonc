@@ -4,6 +4,8 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
   "observability": { "enabled": true },
   "assets": {
     "directory": "./public",
@@ -26,6 +28,9 @@
       "binding": "BUCKET",
       "bucket_name": "giraffe-audio"
     }
+  ],
+  "routes": [
+    { "pattern": "giraffe.ruannebornman.com", "custom_domain": true }
   ],
   "triggers": {
     "crons": ["0 * * * *"]
