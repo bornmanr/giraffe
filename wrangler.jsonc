@@ -17,7 +17,7 @@
     {
       "binding": "DB",
       "database_name": "giraffe-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "b27cf939-d5c2-4add-bc4b-e12818cda16e",
       "migrations_dir": "migrations"
     }
   ],
@@ -33,7 +33,7 @@
   "vars": {
     "ENVIRONMENT": "production",
     "MOCK_AI": "false",
-    "ADMIN_EMAIL": "",
+    "ADMIN_EMAIL": "mail@ruannebornman.com",
     "INVITE_CODES": "",
     "WHISPER_MODEL": "@cf/openai/whisper-large-v3-turbo",
     "TEXT_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
