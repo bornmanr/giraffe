@@ -835,3 +835,5 @@
 .field input { border-color: var(--line); }
 .consent-check { background: #FFFAEE; border-color: #FFE2A6; }
 .toast { background: #5E4630; }
+
+.mascot-tip p { padding-left: 8px; }
