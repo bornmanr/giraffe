@@ -76,7 +76,7 @@ Optional vars in `wrangler.jsonc`:
 | `ALERT_FROM` | `Giraffe <onboarding@resend.dev>` | Sender for alert emails. With Resend's test sender, alerts can only go to your Resend account email; verify a domain for any recipient |
 | `ALERT_WEBHOOK_URL` | empty | Alternative to Resend: POST alert JSON to a webhook (e.g. Discord/Slack/ntfy) |
 | `WHISPER_MODEL` | `@cf/openai/whisper-large-v3-turbo` | Speech-to-text model |
-| `TEXT_MODEL` | `@cf/meta/llama-3.1-8b-instruct-fast` | Translation/notes model |
+| `TEXT_MODEL` | `@cf/meta/llama-4-scout-17b-16e-instruct` | Translation/notes model |
 | `NOTES_EVERY_CHUNKS` | `5` | Rewrite notes every N chunks (first chunk always rewrites) |
 | `NEURON_DAILY_LIMIT` | `10000` | Daily Workers AI free neuron limit used for alert thresholds |
 | `R2_LIMIT_BYTES` | `10737418240` | R2 free storage limit (10 GB) |
@@ -87,7 +87,7 @@ Without `RESEND_API_KEY` (or `ALERT_WEBHOOK_URL`), alerts are logged and recorde
 
 ### Free-tier estimate
 
-- **Workers AI**: 10,000 neurons/day. Whisper is roughly 41 neurons per audio minute; translations and notes use a small 8B model. At default ~5-chunk note rewrites, expect roughly an hour of recorded speech per day within the free allowance. If the allowance is hit, transcription pauses until 00:00 UTC and the app shows a friendly error; existing notes are kept.
+- **Workers AI**: 10,000 neurons/day. Usage is tracked from the neuron counts Workers AI reports for each call (with a pricing-based fallback estimate). Whisper is roughly 41 neurons per audio minute; translations and notes use Llama 4 Scout. At default ~5-chunk note rewrites, expect roughly an hour of recorded speech per day within the free allowance. If the allowance is hit, transcription pauses until 00:00 UTC and the app shows a friendly error; existing notes are kept.
 - **R2**: 10 GB; 16 kHz WAV chunks are not stored — only the compressed browser recording (WebM/Opus) is kept, about 30–60 MB/hour.
 - **D1**: 5 GB total / 500 MB per database; plenty for text transcripts and notes.
 

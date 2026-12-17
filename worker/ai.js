@@ -108,19 +108,19 @@ export async function transcribeAudio(env, ctx, { audioBase64, audioSeconds, lan
     throw wrapAiError(err);
   }
 
-  await recordWhisperUsage(env, ctx, audioSeconds);
+  await recordWhisperUsage(env, ctx, audioSeconds, res?.usage?.neurons);
   return { text: extractWhisperText(res).trim(), model };
 }
 
 async function runText(env, messages, { maxTokens = 600, temperature = 0.2 } = {}) {
-  const model = env.TEXT_MODEL || "@cf/meta/llama-3.1-8b-instruct-fast";
+  const model = env.TEXT_MODEL || "@cf/meta/llama-4-scout-17b-16e-instruct";
   let res;
   try {
     res = await env.AI.run(model, { messages, max_tokens: maxTokens, temperature });
   } catch (err) {
     throw wrapAiError(err);
   }
-  return { text: extractTextResponse(res).trim(), model };
+  return { text: extractTextResponse(res).trim(), model, neurons: res?.usage?.neurons };
 }
 
 // ---------- Translation ----------
@@ -142,7 +142,7 @@ export async function translateText(env, ctx, { text, from, to }) {
     { role: "user", content: clean },
   ];
 
-  const { text: output, model } = await runText(env, messages, {
+  const { text: output, model, neurons } = await runText(env, messages, {
     maxTokens: Math.min(800, Math.max(200, Math.ceil(clean.length / 2) + 80)),
     temperature: 0.1,
   });
@@ -151,6 +151,7 @@ export async function translateText(env, ctx, { text, from, to }) {
     model,
     inputChars: system.length + clean.length,
     outputChars: output.length,
+    neurons,
   });
 
   const translation = output
@@ -236,12 +237,13 @@ export async function rewriteNotes(env, ctx, { meeting, segments, previousNotes 
     { role: "user", content: user },
   ];
 
-  const { text: raw, model } = await runText(env, messages, { maxTokens: 900, temperature: 0.2 });
+  const { text: raw, model, neurons } = await runText(env, messages, { maxTokens: 900, temperature: 0.2 });
 
   await recordLlmUsage(env, ctx, {
     model,
     inputChars: system.length + user.length,
     outputChars: raw.length,
+    neurons,
   });
 
   const parsed = parseJsonLoose(raw);

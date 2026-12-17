@@ -63,15 +63,21 @@ async function addDailyUsage(env, { neurons = 0, audioSeconds = 0 }) {
   };
 }
 
-export async function recordWhisperUsage(env, ctx, audioSeconds) {
-  const neurons = estimateWhisperNeurons(audioSeconds);
+export async function recordWhisperUsage(env, ctx, audioSeconds, actualNeurons) {
+  const neurons =
+    Number.isFinite(actualNeurons) && actualNeurons >= 0
+      ? actualNeurons
+      : estimateWhisperNeurons(audioSeconds);
   const usage = await addDailyUsage(env, { neurons, audioSeconds });
   ctx?.waitUntil?.(maybeNeuronAlert(env, usage));
   return usage;
 }
 
-export async function recordLlmUsage(env, ctx, { model, inputChars, outputChars }) {
-  const neurons = estimateLlmNeurons(model, inputChars, outputChars);
+export async function recordLlmUsage(env, ctx, { model, inputChars, outputChars, neurons: actualNeurons }) {
+  const neurons =
+    Number.isFinite(actualNeurons) && actualNeurons >= 0
+      ? actualNeurons
+      : estimateLlmNeurons(model, inputChars, outputChars);
   const usage = await addDailyUsage(env, { neurons });
   ctx?.waitUntil?.(maybeNeuronAlert(env, usage));
   return usage;
