@@ -62,12 +62,12 @@
 <g id="scarf-tails">
 <path id="Vector_29" d="M550 490C581 517 617 528 649 525L638 556L648 578C602 586 562 559 535 525L550 490Z" fill="url(#paint5_linear_0_1)" stroke-width="11" stroke-linejoin="round" stroke="#824B2C"/>
 <path id="Vector_30" d="M535 493C561 532 574 569 573 610L547 598L523 608C531 564 511 540 509 512L535 493Z" fill="url(#paint6_linear_0_1)" stroke-width="11" stroke-linejoin="round" stroke="#824B2C"/>
-<path id="Vector_31" d="M546 544C553 559 555 572 555 583" stroke-width="8" stroke-linecap="round" stroke="#FFB270"/>
+<path id="Vector_31" d="M546 544C553 559 555 572 555 583" stroke-width="8" stroke-linecap="round" stroke="#D9C8FF"/>
 </g>
 <g id="scarf-collar">
 <path id="Vector_32" d="M439 468C471 481 527 483 562 465L572 499C537 526 472 522 435 503C428 494 430 478 439 468Z" fill="url(#paint7_linear_0_1)" stroke-width="11" stroke-linejoin="round" stroke="#824B2C"/>
-<path id="Vector_33" d="M449 484C471 492 499 495 520 492" stroke-width="8" stroke-linecap="round" stroke="#FFBA78"/>
-<path id="Vector_34" d="M539 481C550 471 569 476 575 488C581 501 570 518 556 519C542 519 532 495 539 481Z" fill="#FF8A43" stroke-width="10" stroke="#824B2C"/>
+<path id="Vector_33" d="M449 484C471 492 499 495 520 492" stroke-width="8" stroke-linecap="round" stroke="#E4D7FF"/>
+<path id="Vector_34" d="M539 481C550 471 569 476 575 488C581 501 570 518 556 519C542 519 532 495 539 481Z" fill="#9F7AEA" stroke-width="10" stroke="#824B2C"/>
 </g>
 <g id="ears">
 <path id="Vector_35" d="M365 250C322 253 272 222 266 178C309 163 359 185 379 224L365 250Z" fill="url(#paint8_linear_0_1)" stroke-width="12" stroke-linejoin="round" stroke="#824B2C"/>
@@ -133,16 +133,16 @@
 <stop offset="1" stop-color="#FFC43D"/>
 </linearGradient>
 <linearGradient id="paint5_linear_0_1" x1="535" y1="490" x2="621.842" y2="600.718" gradientUnits="userSpaceOnUse">
-<stop stop-color="#FF9850"/>
-<stop offset="1" stop-color="#F66A36"/>
+<stop stop-color="#B794F6"/>
+<stop offset="1" stop-color="#7C4DDB"/>
 </linearGradient>
 <linearGradient id="paint6_linear_0_1" x1="509" y1="493" x2="607.565" y2="546.961" gradientUnits="userSpaceOnUse">
-<stop stop-color="#FF9850"/>
-<stop offset="1" stop-color="#F66A36"/>
+<stop stop-color="#B794F6"/>
+<stop offset="1" stop-color="#7C4DDB"/>
 </linearGradient>
 <linearGradient id="paint7_linear_0_1" x1="430.791" y1="465" x2="465.952" y2="558.241" gradientUnits="userSpaceOnUse">
-<stop stop-color="#FF9850"/>
-<stop offset="1" stop-color="#F66A36"/>
+<stop stop-color="#B794F6"/>
+<stop offset="1" stop-color="#7C4DDB"/>
 </linearGradient>
 <linearGradient id="paint8_linear_0_1" x1="266" y1="173.257" x2="319.009" y2="270.569" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FFE579"/>
