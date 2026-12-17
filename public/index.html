@@ -3,183 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giraffe — Meetings that write themselves</title>
-  <meta name="description" content="Giraffe is the friendly meeting helper for teachers and school teams. It records, transcribes, translates English and Afrikaans, and rewrites clean meeting notes while you talk." />
-  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
+  <title>Giraffe — the friendly note-taker for school teams</title>
+  <meta name="description" content="Meet Giraffe, the friendly giraffe who sits in on your staff meetings and parent chats, listens, translates English and Afrikaans and writes the notes for you." />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg" />
   <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/world.css" />
 </head>
-<body id="top">
-  <a class="skip-link" href="#how">Skip to content</a>
+<body class="world">
+  <a class="skip-link" href="#chalkboard">Skip to how it works</a>
 
-  <header class="nav-wrap">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="/" aria-label="Giraffe home">
-        <img src="assets/logo-mark.svg" alt="" class="brand-mark" />
-        <span class="brand-word">giraffe</span>
-        <span class="brand-tag">private</span>
+  <header class="world-nav-wrap">
+    <nav class="world-nav" aria-label="Main navigation">
+      <a class="world-brand" href="/" aria-label="Giraffe home">
+        <img src="/assets/logo-mark.svg" alt="" />
+        <span class="world-brand-word">giraffe</span>
+        <span class="world-brand-tag">classroom helper</span>
       </a>
-      <div class="nav-links">
-        <a href="#how">How it works</a>
-        <a href="#features">Features</a>
+      <div class="world-links">
+        <a href="#chalkboard">How it works</a>
+        <a href="#desk">Try the mic</a>
+        <a href="/login.html" class="world-login">Teacher login</a>
+        <a href="/app.html" class="btn-world btn-world-small">Open Giraffe</a>
       </div>
-      <a href="/app.html" class="btn btn-small btn-primary">Open Giraffe</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero container">
-      <div class="hero-copy">
-        <span class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          Your friendly school meeting helper
-        </span>
-        <h1>Meetings that<br /><span class="highlight">write themselves.</span></h1>
-        <p class="lede">
-          Giraffe sits in on your staff meetings, parent chats and planning sessions, records
-          every word, translates between English and Afrikaans and rewrites the notes while
-          you're still talking. You stay present — Giraffe keeps up.
-        </p>
-        <div class="hero-actions">
-          <a href="/app.html" class="btn btn-primary btn-large">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 9a1 1 0 1 1 2 0 5 5 0 0 0 10 0 1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.07A7 7 0 0 1 5 12Z"/></svg>
-            Open Giraffe
-          </a>
-          <a href="#how" class="btn btn-ghost btn-large">See how it works</a>
+    <!-- ================= SCENE 1: SAVANNA HELLO ================= -->
+    <section class="scene scene-hero" id="top">
+      <div class="hero-sky" aria-hidden="true">
+        <div class="sun-wrap">
+          <div class="sun"></div>
         </div>
-        <ul class="hero-stats" aria-label="Highlights">
-          <li><strong>EN ↔ AF</strong><span>live translation</span></li>
-          <li><strong>7 days</strong><span>then auto-deleted</span></li>
-          <li><strong>Private</strong><span>just you and your people</span></li>
-        </ul>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <span class="flyer flyer-1">🦋</span>
+        <span class="flyer flyer-2">🐝</span>
       </div>
 
-      <div class="hero-art" aria-label="Happy giraffe mascot waving hello">
-        <div class="sunburst" aria-hidden="true"></div>
-        <div class="blob"></div>
-        <span class="deco s1" aria-hidden="true">★</span>
-        <span class="deco s2" aria-hidden="true">✦</span>
-        <span class="deco s3" aria-hidden="true">★</span>
-        <span class="deco s4" aria-hidden="true">✦</span>
-        <span class="float-chip chip-listen"><span class="pulse-dot"></span> Listening live</span>
-        <span class="float-chip chip-translate">🌍 Translating</span>
-        <span class="float-chip chip-notes">📝 Writing notes</span>
-        <img class="mascot" src="assets/mascot-animated.svg" alt="Happy cartoon giraffe mascot waving hello" />
-        <div class="speech-bubble">
-          I'll take the notes —
-          <em>you take the credit!</em>
-        </div>
-      </div>
-    </section>
-
-    <section class="how-section" id="how">
-      <div class="container how-grid">
-        <div class="how-art">
-          <div class="how-blob"></div>
-          <div class="scene-card scene-card-1">📝 Notes ready!</div>
-          <div class="scene-card scene-card-2">🌍 EN → AF</div>
-          <div class="scene-card scene-card-3">⭐ Great job!</div>
-          <div class="scene-card scene-card-4">🎧 Listening</div>
-          <img class="how-mascot" src="assets/mascot-animated.svg" alt="Happy cartoon giraffe mascot waving" />
-        </div>
-        <div class="how-copy">
-          <span class="kicker">How it works</span>
-          <h2>From bell to done,<br />in one tap.</h2>
-          <ol class="steps">
-            <li>
-              <span class="step-num">1</span>
-              <div>
-                <h3>Press record</h3>
-                <p>Use your microphone for the classroom, or add computer audio when you're on an online meeting. Everything stays in the browser.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">2</span>
-              <div>
-                <h3>Talk normally</h3>
-                <p>Giraffe transcribes in short near-live chunks and translates between English and Afrikaans as you go — or keep it transcript-only.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">3</span>
-              <div>
-                <h3>Watch notes appear</h3>
-                <p>Summaries, decisions and action items rewrite themselves while you talk. Finish and share a read-only link with a colleague.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="features-section container" id="features">
-      <div class="section-head">
-        <span class="kicker">Why Giraffe</span>
-        <h2>Tall neck. Short work.</h2>
-        <p>Made for teachers and school teams — no subscriptions, no clutter, no note-taking.</p>
+      <div class="tree" aria-hidden="true">
+        <div class="tree-canopy canopy-a"></div>
+        <div class="tree-canopy canopy-b"></div>
+        <div class="tree-canopy canopy-c"></div>
+        <div class="tree-trunk"></div>
       </div>
 
-      <div class="feature-grid">
-        <article class="feature-card">
-          <div class="feature-icon fi-gold">🎙️</div>
-          <h3>Records every word</h3>
-          <p>Microphone capture with a live waveform and saved audio you can replay for 7 days.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon fi-teal">✨</div>
-          <h3>Notes that rewrite live</h3>
-          <p>Summaries, decisions and action items update as the meeting unfolds, then get a final polish.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon fi-coral">🌍</div>
-          <h3>English ↔ Afrikaans</h3>
-          <p>Pick your source and target language. Every line gets a live translation beside it.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon fi-sky">🔗</div>
-          <h3>Share in one link</h3>
-          <p>Send notes to a colleague, your principal or a parent — no account needed, revoke it whenever you like.</p>
-        </article>
-      </div>
+      <div class="hill hill-back" aria-hidden="true"></div>
+      <div class="hill hill-front" aria-hidden="true"></div>
 
-      <div class="languages-strip" aria-label="Languages">
-        <span class="strip-label">Two languages, done properly</span>
-        <div class="lang-pills">
-          <span>English</span><span>Afrikaans</span><span>English → Afrikaans</span><span>Afrikaans → English</span>
-          <span>7-day retention</span><span>Private logins</span><span>Invite only</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section container">
-      <div class="cta-card">
-        <div class="cta-copy">
-          <h2>More listening.<br />Less typing.</h2>
-          <p>Give Giraffe a seat in your next staff meeting, parent chat or planning session and walk away with notes you actually want to read.</p>
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">🐾 Welcome to Giraffe's classroom</span>
+          <h1>Meet Giraffe —<br />the note-taker<br />who <span class="scribble">listens!</span></h1>
+          <p class="hero-lede">
+            Giraffe sits in on your staff meetings, parent chats and planning sessions.
+            He listens, translates English and Afrikaans, and writes tidy notes while
+            you get on with the important stuff — teaching.
+          </p>
           <div class="hero-actions">
-            <a href="/app.html" class="btn btn-dark btn-large">Open Giraffe</a>
-            <a href="/login.html?mode=signup" class="btn btn-ghost btn-large">I have an invite code</a>
+            <a href="/app.html" class="btn-world btn-world-big">Enter the classroom <span aria-hidden="true">→</span></a>
+            <a href="#chalkboard" class="btn-world-ghost">Take the tour <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="form-note">Invite only. Meetings and recordings are automatically deleted 7 days after they end.</p>
+          <div class="hero-badges">
+            <span>🇬🇧 English</span>
+            <span>🇿🇦 Afrikaans</span>
+            <span>🔒 Private</span>
+            <span>🗑️ Auto-deletes after 7 days</span>
+          </div>
         </div>
-        <img class="cta-mascot" src="assets/mascot-animated.svg" alt="" />
+
+        <div class="giraffe-stage reveal">
+          <div class="speech-bubble hero-bubble" id="heroBubble" role="status">
+            Hi! I'm Giraffe. I take notes while you teach!
+            <span class="bubble-tail" aria-hidden="true"></span>
+          </div>
+          <button class="giraffe-button" id="giraffeBtn" type="button" aria-label="Say hi to Giraffe">
+            <span class="giraffe-glow" aria-hidden="true"></span>
+            <img class="giraffe-hero" src="/assets/mascot-animated.svg" alt="Happy cartoon giraffe with a purple scarf, waving hello" />
+          </button>
+          <div class="giraffe-shadow" aria-hidden="true"></div>
+          <span class="twinkle tw-1" aria-hidden="true">✦</span>
+          <span class="twinkle tw-2" aria-hidden="true">★</span>
+          <span class="twinkle tw-3" aria-hidden="true">✦</span>
+        </div>
+      </div>
+
+      <div class="meadow" aria-hidden="true">
+        <span class="flower f1">🌼</span>
+        <span class="flower f2">🌷</span>
+        <span class="flower f3">🌼</span>
+        <span class="flower f4">🌻</span>
+        <span class="flower f5">🌷</span>
+        <span class="flower f6">🌼</span>
+      </div>
+
+      <a class="scroll-hint" href="#chalkboard">
+        <span>Scroll to explore</span>
+        <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- ================= SCENE 2: THE CHALKBOARD ================= -->
+    <section class="scene scene-chalk" id="chalkboard">
+      <div class="classroom-stripes" aria-hidden="true"></div>
+      <div class="chalk-inner">
+        <div class="chalk-wrap reveal">
+          <div class="chalkboard">
+            <div class="chalk-board-head">
+              <span class="chalk-tape">✏️ Lesson one</span>
+              <h2>How Giraffe works</h2>
+            </div>
+            <ol class="chalk-steps">
+              <li>
+                <span class="chalk-num">1</span>
+                <div>
+                  <h3>Press record</h3>
+                  <p>Use your microphone for the classroom, or add computer audio for online meetings. Everything stays in your browser.</p>
+                </div>
+              </li>
+              <li>
+                <span class="chalk-num">2</span>
+                <div>
+                  <h3>Talk normally</h3>
+                  <p>Giraffe listens in short chunks and translates between English and Afrikaans — or keeps it transcript-only.</p>
+                </div>
+              </li>
+              <li>
+                <span class="chalk-num">3</span>
+                <div>
+                  <h3>Watch the notes appear</h3>
+                  <p>Summary, decisions and action items rewrite themselves while you talk. Share them with a colleague in one link.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="chalk-doodle" aria-hidden="true">
+              <svg viewBox="0 0 160 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 42C28 12 54 12 68 34C82 56 104 52 118 26C126 10 144 10 154 24" stroke="#FFEAA7" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+                <path d="M140 10l16 14-20 6" stroke="#FFEAA7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>It's that easy!</span>
+            </div>
+            <span class="chalk-star cs-1" aria-hidden="true">✦</span>
+            <span class="chalk-star cs-2" aria-hidden="true">★</span>
+            <span class="chalk-star cs-3" aria-hidden="true">✦</span>
+          </div>
+          <div class="chalk-tray" aria-hidden="true">
+            <span class="chalk-stick c-yellow"></span>
+            <span class="chalk-stick c-pink"></span>
+            <span class="chalk-stick c-blue"></span>
+            <span class="chalk-eraser"></span>
+          </div>
+        </div>
+
+        <div class="chalk-giraffe reveal">
+          <div class="speech-bubble bubble-purple" id="chalkBubble">
+            Psst… I speak English <em>and</em> Afrikaans!
+            <span class="bubble-tail" aria-hidden="true"></span>
+          </div>
+          <img src="/assets/mascot-animated.svg" alt="Giraffe mascot with purple scarf listening happily" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 3: THE TEACHER'S DESK ================= -->
+    <section class="scene scene-desk" id="desk">
+      <div class="desk-inner">
+        <div class="desk-side reveal">
+          <span class="eyebrow">✏️ What Giraffe can do</span>
+          <h2>Your classroom helper</h2>
+          <p class="desk-lede">
+            Everything a busy teacher needs to remember what was said — without typing a single word.
+          </p>
+          <div class="sticky-wall">
+            <article class="sticky sticky-yellow">
+              <h3>🎙️ Records every word</h3>
+              <p>Live waveform, saved audio replay for 7 days.</p>
+            </article>
+            <article class="sticky sticky-blue">
+              <h3>✨ Notes that rewrite live</h3>
+              <p>Summaries, decisions and action items update as you talk.</p>
+            </article>
+            <article class="sticky sticky-pink">
+              <h3>🌍 English ↔ Afrikaans</h3>
+              <p>Every line gets a translation beside it — or transcript-only.</p>
+            </article>
+            <article class="sticky sticky-green">
+              <h3>🔗 Share in one link</h3>
+              <p>Send notes to a colleague, principal or parent. No account needed.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="desk-demo reveal">
+          <div class="notebook">
+            <div class="notebook-head">
+              <h3>Giraffe's notebook</h3>
+              <span class="demo-status" id="demoStatus">Ready</span>
+            </div>
+            <div class="demo-wave" id="demoWave" aria-hidden="true"></div>
+            <div class="demo-transcript" id="demoTranscript">
+              Tap the microphone and watch Giraffe listen!
+            </div>
+            <div class="demo-notes">
+              <h4>Live notes</h4>
+              <ul id="demoNotes">
+                <li class="demo-placeholder">Notes will appear here like magic…</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="speech-bubble bubble-purple demo-bubble" id="demoBubble">
+            Tap the mic and watch me write notes!
+            <span class="bubble-tail" aria-hidden="true"></span>
+          </div>
+
+          <button class="mic-button" id="micBtn" type="button">
+            <span class="mic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 9a1 1 0 1 1 2 0 5 5 0 0 0 10 0 1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.07A7 7 0 0 1 5 12Z"/></svg>
+            </span>
+            <span class="mic-label" id="micLabel">Tap the mic!</span>
+          </button>
+
+          <img class="giraffe-desk" src="/assets/mascot-animated.svg" alt="Giraffe mascot writing notes" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 4: SCHOOLYARD CTA ================= -->
+    <section class="scene scene-cta">
+      <div class="cta-sky" aria-hidden="true">
+        <div class="cta-sun"></div>
+        <div class="cloud cloud-cta-1"></div>
+        <div class="cloud cloud-cta-2"></div>
+        <span class="flyer flyer-cta">🦋</span>
+      </div>
+      <div class="cta-inner reveal">
+        <div class="cta-copy">
+          <span class="eyebrow">🔔 Ready when you are</span>
+          <h2>More listening.<br />Less typing.</h2>
+          <p>
+            Give Giraffe a seat in your next staff meeting, parent chat or planning session —
+            and walk away with notes you actually want to read.
+          </p>
+          <div class="hero-actions">
+            <a href="/app.html" class="btn-world btn-world-big">Open Giraffe <span aria-hidden="true">→</span></a>
+            <a href="/login.html?mode=signup" class="btn-world-ghost">I have an invite code</a>
+          </div>
+          <p class="cta-small">Invite only · private logins · everything auto-deletes 7 days after a meeting.</p>
+        </div>
+        <div class="cta-giraffe-wrap">
+          <div class="speech-bubble cta-bubble">
+            See you in class!
+            <span class="bubble-tail" aria-hidden="true"></span>
+          </div>
+          <img class="giraffe-cta" src="/assets/mascot-animated.svg" alt="Happy giraffe mascot waving goodbye" />
+        </div>
+      </div>
+      <div class="cta-hill" aria-hidden="true"></div>
+      <div class="meadow meadow-cta" aria-hidden="true">
+        <span class="flower f1">🌼</span>
+        <span class="flower f2">🌷</span>
+        <span class="flower f3">🌻</span>
+        <span class="flower f4">🌼</span>
+        <span class="flower f5">🌷</span>
       </div>
     </section>
   </main>
 
-  <footer class="footer container">
-    <div class="footer-brand">
-      <img src="assets/logo-mark.svg" alt="" />
-      <span>giraffe</span>
-    </div>
-    <p>© 2026 Giraffe. Private meeting assistant.</p>
-    <div class="footer-links">
-      <a href="/app.html">Open app</a>
-      <a href="/login.html">Sign in</a>
-      <a href="#top">Back to top ↑</a>
+  <footer class="world-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-mark.svg" alt="" />
+        <span>giraffe</span>
+      </div>
+      <p>Made for teachers and school teams · © 2026 Giraffe</p>
+      <div class="footer-links">
+        <a href="/app.html">Open app</a>
+        <a href="/login.html">Teacher login</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
+
+  <div class="confetti-layer" id="worldConfetti" aria-hidden="true"></div>
+  <script src="/world.js"></script>
 </body>
 </html>
