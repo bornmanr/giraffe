@@ -97,3 +97,4 @@ Without `RESEND_API_KEY` (or `ALERT_WEBHOOK_URL`), alerts are logged and recorde
 - Without computer audio, speakers are labelled `Speaker`; with it, microphone chunks are labelled `Me` and shared tab/system audio `Them`.
 - Audio replay is uploaded once when the meeting ends (60 MB cap). If the upload fails, transcript and notes are still saved.
 - Share links are read-only and include notes, transcript and translations; they never expose audio.
+- Choosing the same source and target language (e.g. English → English) gives transcript-only notes with no translation calls.

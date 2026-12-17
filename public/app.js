@@ -498,8 +498,7 @@
     }
 
     const sourceLang = el.sourceLang.value === "af" ? "af" : "en";
-    let targetLang = el.targetLang.value === "af" ? "af" : "en";
-    if (targetLang === sourceLang) targetLang = sourceLang === "en" ? "af" : "en";
+    const targetLang = el.targetLang.value === "af" ? "af" : "en";
     const title = el.meetingTitle.value.trim() || defaultTitle();
 
     let created;
@@ -755,10 +754,15 @@
   }
 
   // ---------------- UI state ----------------
+  function translationsEnabled() {
+    return el.sourceLang.value !== el.targetLang.value;
+  }
+
   function updateLangPair() {
     const src = el.sourceLang.value;
     const dst = el.targetLang.value;
-    el.langPair.textContent = `${src.toUpperCase()} → ${dst.toUpperCase()}`;
+    el.langPair.textContent =
+      src === dst ? `${src.toUpperCase()} · Transcript only` : `${src.toUpperCase()} → ${dst.toUpperCase()}`;
   }
 
   function updateUI() {
@@ -813,12 +817,16 @@
         mascotState = "transcribing";
         tip = "Ooh, let me write that down…";
         recTitle = "Giraffe is transcribing…";
-        recHint = "Translating and rewriting your notes.";
+        recHint = translationsEnabled()
+          ? "Translating and rewriting your notes."
+          : "Rewriting your notes as you talk.";
       } else {
         aiClass = "ai-chip" + (hasAnyNotes(currentNotes) ? " is-done" : "");
         aiText = hasAnyNotes(currentNotes) ? "Notes up to date ✓" : "Listening…";
         mascotState = "listening";
-        tip = "I'm all ears! Listening and translating as you talk.";
+        tip = translationsEnabled()
+          ? "I'm all ears! Listening and translating as you talk."
+          : "I'm all ears! Listening and taking notes as you talk.";
         recTitle = "Giraffe is listening…";
         recHint = `Recording in ${CHUNK_SECONDS}s chunks for near-live notes.`;
       }
@@ -1520,15 +1528,9 @@
   });
 
   el.sourceLang.addEventListener("change", () => {
-    if (el.sourceLang.value === el.targetLang.value) {
-      el.targetLang.value = el.sourceLang.value === "en" ? "af" : "en";
-    }
     updateLangPair();
   });
   el.targetLang.addEventListener("change", () => {
-    if (el.sourceLang.value === el.targetLang.value) {
-      el.sourceLang.value = el.targetLang.value === "en" ? "af" : "en";
-    }
     updateLangPair();
   });
   el.swapBtn.addEventListener("click", () => {

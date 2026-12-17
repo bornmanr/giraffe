@@ -198,8 +198,8 @@ async function listMeetings(env, user) {
 async function createMeeting(request, env, user) {
   const body = (await readJson(request)) || {};
   const sourceLang = isValidLang(body.sourceLang) ? body.sourceLang : "en";
-  let targetLang = isValidLang(body.targetLang) ? body.targetLang : sourceLang === "en" ? "af" : "en";
-  if (targetLang === sourceLang) targetLang = sourceLang === "en" ? "af" : "en";
+  // Target language may equal the source language: that means transcribe only, no translation.
+  const targetLang = isValidLang(body.targetLang) ? body.targetLang : sourceLang === "en" ? "af" : "en";
   const title = clampString(body.title, 120) || "Untitled meeting";
   const now = nowSec();
   const id = "mtg_" + randomToken(10);
