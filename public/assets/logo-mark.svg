@@ -1,0 +1,36 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated icon">
+<g id="ossicones">
+<path id="Vector" d="M210 164L202 100M257 158L267 87" stroke-width="22" stroke-linecap="round" stroke="url(#paint0_linear_0_1)"/>
+<path id="Vector_2" d="M201 109C210.941 109 219 100.941 219 91C219 81.0589 210.941 73 201 73C191.059 73 183 81.0589 183 91C183 100.941 191.059 109 201 109Z" fill="#FFD04B"/>
+<path id="Vector_3" d="M269 97C278.941 97 287 88.9411 287 79C287 69.0589 278.941 61 269 61C259.059 61 251 69.0589 251 79C251 88.9411 259.059 97 269 97Z" fill="#FFCE48"/>
+</g>
+<g id="Mask group">
+<mask id="mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="100" y="60" width="310" height="400">
+<g id="Group">
+<path id="Vector_4" d="M410 60H100V460H410V60Z" fill="white"/>
+<path id="Vector_5" d="M170 342H183L195 322L210 365L228 311L244 350L254 342H268" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_1)">
+<g id="giraffe-head-and-neck">
+<path id="Vector_6" d="M159 421L174 229C157 219 145 203 141 184C121 173 111 155 111 135C111 127 117 122 125 124C151 128 172 139 183 157C207 140 243 138 269 150C283 130 304 120 326 121C334 121 338 127 334 135C326 154 313 168 296 175C301 185 305 195 310 205L368 223C390 230 402 246 399 264C396 285 381 297 358 297L295 290L304 421C305 438 294 449 278 449H184C167 449 157 438 159 421Z" fill="url(#paint1_linear_0_1)"/>
+</g>
+</g>
+</g>
+<g id="face">
+<path id="Vector_7" d="M269 217C274.523 217 279 212.523 279 207C279 201.477 274.523 197 269 197C263.477 197 259 201.477 259 207C259 212.523 263.477 217 269 217Z" fill="#713D23"/>
+<path id="Vector_8" d="M368 255L374 257" stroke-width="7" stroke-linecap="round" stroke="#B56325"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1" x1="150" y1="95" x2="337" y2="439" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD451"/>
+<stop offset="1" stop-color="#F39328"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_1" x1="150" y1="95" x2="337" y2="439" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD451"/>
+<stop offset="1" stop-color="#F39328"/>
+</linearGradient>
+</defs>
+</svg>

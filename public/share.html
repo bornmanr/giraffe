@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shared meeting · Giraffe</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg" />
+  <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body class="share-body">
+  <header class="share-top">
+    <a class="brand" href="/">
+      <img src="/assets/logo-mark.svg" alt="" class="brand-mark" />
+      <span class="brand-word">giraffe</span>
+    </a>
+    <span class="privacy-chip">Read-only share</span>
+  </header>
+
+  <main class="share-main" id="shareMain">
+    <div class="card share-loading">
+      <div class="empty-lines"><span></span><span></span><span></span></div>
+      <p>Fetching the meeting notes…</p>
+    </div>
+  </main>
+
+  <footer class="footer container share-footer">
+    <div class="footer-brand">
+      <img src="/assets/logo-mark.svg" alt="" />
+      <span>giraffe</span>
+    </div>
+    <p>Shared read-only · meetings auto-delete 7 days after they end.</p>
+  </footer>
+
+  <script src="/share.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in · Giraffe</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
+  <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-shell">
+    <section class="auth-art" aria-hidden="true">
+      <a class="brand auth-brand" href="/">
+        <img src="assets/logo-mark.svg" alt="" class="brand-mark" />
+        <span class="brand-word">giraffe</span>
+      </a>
+      <div class="auth-art-inner">
+        <div class="auth-blob"></div>
+        <img class="auth-mascot" src="assets/mascot-animated.svg" alt="Happy giraffe mascot waving" />
+        <div class="speech-bubble auth-bubble">
+          I'll keep the notes —
+          <em>you keep the conversation.</em>
+        </div>
+      </div>
+      <p class="auth-quote">Friendly meeting notes for teachers and school teams. Everything auto-deletes 7 days after a meeting ends.</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <a class="auth-back" href="/">← Back to home</a>
+        <div class="auth-tabs" role="tablist" aria-label="Account">
+          <button class="auth-tab is-active" id="tabLogin" role="tab" aria-selected="true" type="button">Sign in</button>
+          <button class="auth-tab" id="tabSignup" role="tab" aria-selected="false" type="button">Create account</button>
+        </div>
+
+        <div class="auth-head">
+          <h1 id="authHeading">Welcome back</h1>
+          <p id="authSubheading">Sign in to your meetings.</p>
+        </div>
+
+        <div class="auth-error" id="authError" role="alert" hidden></div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Your password" required />
+          </label>
+          <button class="btn btn-primary btn-large auth-submit" type="submit" id="loginSubmit">Sign in</button>
+        </form>
+
+        <form id="signupForm" class="auth-form" novalidate hidden>
+          <label class="field">
+            <span>Name</span>
+            <input id="signupName" name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="80" />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input id="signupEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="signupPassword" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required />
+          </label>
+          <label class="field">
+            <span>Invite code</span>
+            <input id="signupInvite" name="inviteCode" type="text" autocomplete="off" placeholder="e.g. giraffe-abc123" />
+            <small class="field-hint">Grab a code from whoever runs this Giraffe. If no codes are set up yet, the first account can skip this.</small>
+          </label>
+          <label class="consent-check">
+            <input id="signupConsent" name="consent" type="checkbox" required />
+            <span>
+              <strong>Quick consent reminder:</strong> I'll make sure everyone in a recorded meeting knows it's being recorded.
+            </span>
+          </label>
+          <button class="btn btn-primary btn-large auth-submit" type="submit" id="signupSubmit">Create account</button>
+        </form>
+
+        <p class="auth-foot" id="authFoot">New here? <button type="button" class="link-btn" id="switchToSignup">Create an account with an invite code.</button></p>
+      </div>
+    </section>
+  </div>
+  <script src="auth.js"></script>
+</body>
+</html>
