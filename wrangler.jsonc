@@ -34,7 +34,6 @@
     "ENVIRONMENT": "production",
     "MOCK_AI": "false",
     "ADMIN_EMAIL": "mail@ruannebornman.com",
-    "INVITE_CODES": "",
     "WHISPER_MODEL": "@cf/openai/whisper-large-v3-turbo",
     "TEXT_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
     "NOTES_EVERY_CHUNKS": "5",
