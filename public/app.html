@@ -100,7 +100,10 @@
                 <strong id="recTitle">Ready when you are</strong>
                 <span id="recHint">Click the mic to start a new meeting.</span>
               </div>
-              <button class="btn btn-small btn-ghost" id="stopBtn" type="button" disabled>End meeting</button>
+              <div class="rec-actions">
+                <button class="btn btn-small btn-ghost cancel-btn" id="cancelBtn" type="button" disabled>Cancel</button>
+                <button class="btn btn-small btn-ghost" id="stopBtn" type="button" disabled>End meeting</button>
+              </div>
             </div>
 
             <label class="capture-option" id="captureOptionLabel" for="shareAudio">
@@ -125,8 +128,8 @@
               <label class="lang-field">
                 <span>Translate to</span>
                 <select id="targetLang" aria-label="Target language">
-                  <option value="af" selected>Afrikaans</option>
-                  <option value="en">English</option>
+                  <option value="af">Afrikaans</option>
+                  <option value="en" selected>English</option>
                 </select>
               </label>
             </div>

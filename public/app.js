@@ -34,6 +34,7 @@
     recTitle: $("#recTitle"),
     recHint: $("#recHint"),
     stopBtn: $("#stopBtn"),
+    cancelBtn: $("#cancelBtn"),
     shareAudio: $("#shareAudio"),
     captureOptionHint: $("#captureOptionHint"),
     sourceLang: $("#sourceLang"),
@@ -89,6 +90,8 @@
   let queue = [];
   let queueBusy = false;
   let queueWaiters = [];
+  let sessionGeneration = 0;
+  let activeChunkController = null;
   let lastToastMessage = "";
   let lastToastAt = 0;
   let historyData = [];
@@ -340,6 +343,7 @@
       startMs,
       endMs,
       audio: audioBase64,
+      generation: session?.generation ?? sessionGeneration,
     });
     pumpQueue();
   }
@@ -351,12 +355,22 @@
 
     while (queue.length > 0) {
       const item = queue.shift();
-      if (!currentMeeting || currentMeeting.id !== item.meetingId) continue;
+      if (
+        !currentMeeting ||
+        currentMeeting.id !== item.meetingId ||
+        item.generation !== sessionGeneration
+      ) {
+        continue;
+      }
+      const controller = new AbortController();
+      activeChunkController = controller;
       try {
         const res = await api(`/api/meetings/${item.meetingId}/chunk`, {
           method: "POST",
           body: JSON.stringify(item),
+          signal: controller.signal,
         });
+        if (item.generation !== sessionGeneration) continue;
         if (res.segment) {
           currentSegments.push(res.segment);
           appendTranscriptSegment(res.segment, true);
@@ -367,6 +381,8 @@
         }
         if (res.warning) toastOnce(res.warning, { duration: 5000 });
       } catch (err) {
+        if (err.name === "AbortError") continue;
+        if (item.generation !== sessionGeneration) continue;
         if (err.status === 401) return;
         if (err.code === "AI_LIMIT" || err.status === 429) {
           toastOnce(err.message || "Daily AI allowance reached.", { duration: 6000 });
@@ -374,6 +390,8 @@
           console.error("Chunk failed", err);
           toastOnce("One part couldn't be transcribed — Giraffe will keep going.");
         }
+      } finally {
+        if (activeChunkController === controller) activeChunkController = null;
       }
     }
 
@@ -516,6 +534,8 @@
     }
 
     clearRecorderDisplay();
+    sessionGeneration += 1;
+    const generation = sessionGeneration;
     currentMeeting = created.meeting;
     currentSegments = [];
     currentNotes = emptyNotes();
@@ -582,6 +602,7 @@
       replayChunks,
       mediaDest,
       captureMode: tabStream ? "mic+tab" : "mic",
+      generation,
     };
 
     if (recorder) {
@@ -598,6 +619,13 @@
     startTimer();
     updateUI();
     fetchUsage();
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
   }
 
   function startTimer() {
@@ -720,6 +748,7 @@
     }
 
     captureState = "done";
+    stopTimer();
     el.meetingSubtitle.textContent = currentMeeting
       ? `${formatDate(currentMeeting.startedAt)} · saved`
       : formatDate(Math.floor(Date.now() / 1000));
@@ -727,8 +756,55 @@
     fetchUsage();
   }
 
+  async function cancelRecording() {
+    if (captureState !== "recording" && captureState !== "paused") return;
+    const ok = window.confirm("Cancel and discard this recording? Nothing will be saved.");
+    if (!ok) return;
+
+    const meetingId = currentMeeting?.id;
+    const cancelledGeneration = session?.generation ?? sessionGeneration;
+    // Invalidate this session immediately so late responses are ignored.
+    sessionGeneration += 1;
+    queue = [];
+    try {
+      activeChunkController?.abort();
+    } catch {}
+    activeChunkController = null;
+    drainQueueWaiters();
+    stopTimer();
+    captureState = "idle";
+
+    try {
+      if (session?.recorder && session.recorder.state !== "inactive") session.recorder.stop();
+    } catch {}
+    teardownAudioSession();
+
+    if (meetingId) {
+      api(`/api/meetings/${meetingId}`, { method: "DELETE" }).catch((err) => {
+        console.error("Failed to discard cancelled meeting", err);
+      });
+    }
+
+    // Ignore any stale queued items from this generation.
+    queue = queue.filter((item) => item.generation !== cancelledGeneration);
+
+    currentMeeting = null;
+    currentSegments = [];
+    currentNotes = emptyNotes();
+    elapsedMs = 0;
+    clearRecorderDisplay();
+    el.timer.textContent = "00:00";
+    el.finishedBar.hidden = true;
+    el.meetingTitle.disabled = false;
+    el.meetingTitle.value = defaultTitle();
+    el.meetingSubtitle.textContent = formatDate(Math.floor(Date.now() / 1000));
+    updateUI();
+    showToast("Recording cancelled — nothing was saved.");
+  }
+
   function resetRecorderView() {
     if (captureState === "recording" || captureState === "paused" || captureState === "finishing") return;
+    stopTimer();
     teardownAudioSession();
     clearRecorderDisplay();
     currentMeeting = null;
@@ -777,6 +853,7 @@
     el.recBtn.classList.toggle("is-paused", isPaused);
     el.recBtn.disabled = isFinishing;
     el.stopBtn.disabled = !(isRec || isPaused);
+    el.cancelBtn.disabled = !(isRec || isPaused);
 
     el.statusPill.className =
       "status-pill" +
@@ -1514,6 +1591,7 @@
   });
 
   el.stopBtn.addEventListener("click", endMeeting);
+  el.cancelBtn.addEventListener("click", cancelRecording);
 
   el.newMeetingBtn.addEventListener("click", resetRecorderView);
   el.newMeetingFromHistory.addEventListener("click", () => {
