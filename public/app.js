@@ -715,6 +715,7 @@
       }
       if (result.warning) showToast(result.warning, 6000);
       el.finishedBar.hidden = false;
+      launchConfetti();
       showToast("Meeting saved — kept for 7 days.");
     }
 
@@ -1575,6 +1576,30 @@
       event.returnValue = "";
     }
   });
+
+  // ---------------- Confetti celebration ----------------
+  function launchConfetti() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const colors = ["#FFC93C", "#FF7A45", "#1FA89A", "#8B7BF0", "#FFD65E", "#4CC9F0", "#E4572E"];
+    const layer = document.createElement("div");
+    layer.className = "confetti-layer";
+    layer.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 70; i++) {
+      const piece = document.createElement("span");
+      piece.className = "confetti-piece";
+      piece.style.setProperty("--x", `${Math.random() * 100}%`);
+      piece.style.setProperty("--delay", `${Math.random() * 0.5}s`);
+      piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 220}px`);
+      piece.style.setProperty("--spin", `${360 + Math.random() * 720}deg`);
+      piece.style.setProperty("--color", colors[i % colors.length]);
+      piece.style.width = `${7 + Math.random() * 8}px`;
+      piece.style.height = `${9 + Math.random() * 10}px`;
+      if (i % 4 === 0) piece.style.borderRadius = "50%";
+      layer.appendChild(piece);
+    }
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 3400);
+  }
 
   // ---------------- Boot ----------------
   async function boot() {

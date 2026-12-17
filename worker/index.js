@@ -300,6 +300,9 @@ async function processChunk(request, env, ctx, user, meetingId) {
       startMs,
     });
   } catch (err) {
+    if (err?.code === "STT_LIMIT") {
+      return fail(err.message, 429, { code: "AI_LIMIT" });
+    }
     if (err?.code === "AI_LIMIT") {
       await flagAiLimit(env, ctx);
       return fail(err.message, 429, { code: "AI_LIMIT" });

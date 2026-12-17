@@ -67,6 +67,7 @@ Secrets (via `wrangler secret put <NAME>`):
 | --- | --- |
 | `INVITE_CODES` | Optional comma-separated invite codes. If empty, admin-generated codes from the Invites page are used; the very first signup can bootstrap when no codes exist at all |
 | `RESEND_API_KEY` | Resend API key for alert emails |
+| `GROQ_API_KEY` | Optional but recommended for Afrikaans accuracy: switches speech-to-text to Groq Whisper large-v3 (free tier). Uses `GROQ_STT_MODEL` (default `whisper-large-v3`). If unset, Workers AI Whisper turbo is used |
 | `ALERT_EMAIL` | Where alerts go (defaults to `ADMIN_EMAIL`, then the first admin account) |
 
 Optional vars in `wrangler.jsonc`:

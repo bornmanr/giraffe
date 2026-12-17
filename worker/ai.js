@@ -2,7 +2,7 @@
 // When MOCK_AI=true (or the AI binding is missing) deterministic mock responses
 // are returned so the full app can be developed and tested locally.
 
-import { normalizeNotes, todayUtc } from "./utils.js";
+import { normalizeNotes, todayUtc, fromBase64 } from "./utils.js";
 import { recordWhisperUsage, recordLlmUsage } from "./usage.js";
 
 const LANGUAGE_NAMES = { en: "English", af: "Afrikaans" };
@@ -91,9 +91,61 @@ function fallbackTranslation(text, to) {
 
 // ---------- Transcription ----------
 
+async function transcribeWithGroq(env, ctx, { audioBase64, audioSeconds, language }) {
+  const bytes = fromBase64(audioBase64);
+  const form = new FormData();
+  form.append("file", new File([bytes], "chunk.wav", { type: "audio/wav" }));
+  form.append("model", env.GROQ_STT_MODEL || "whisper-large-v3");
+  form.append("language", language === "af" ? "af" : "en");
+  form.append("response_format", "json");
+  form.append("temperature", "0");
+
+  let res;
+  try {
+    res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.GROQ_API_KEY}` },
+      body: form,
+    });
+  } catch (err) {
+    const e = new Error("Transcription provider is unreachable.");
+    e.code = "AI_ERROR";
+    throw e;
+  }
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    console.error("Groq transcription failed", res.status, detail.slice(0, 300));
+    const e = new Error(
+      res.status === 429
+        ? "Transcription limit reached. Please try again later."
+        : res.status === 401
+          ? "Transcription provider key was rejected."
+          : "Transcription failed for this chunk."
+    );
+    e.code = res.status === 429 ? "STT_LIMIT" : "AI_ERROR";
+    throw e;
+  }
+
+  const data = await res.json().catch(() => ({}));
+  await recordWhisperUsage(env, ctx, audioSeconds, 0);
+  return {
+    text: String(data.text || "").trim(),
+    model: env.GROQ_STT_MODEL || "whisper-large-v3",
+    provider: "groq",
+  };
+}
+
 export async function transcribeAudio(env, ctx, { audioBase64, audioSeconds, language, startMs = 0 }) {
   if (isMock(env)) {
     return { text: mockTranscribe(startMs), model: "mock", mock: true };
+  }
+
+  // Optional higher-accuracy provider (recommended for Afrikaans): Groq Whisper large-v3.
+  const provider = String(env.STT_PROVIDER || "").toLowerCase();
+  const useGroq = provider === "groq" || (!provider && env.GROQ_API_KEY);
+  if (useGroq && env.GROQ_API_KEY) {
+    return transcribeWithGroq(env, ctx, { audioBase64, audioSeconds, language });
   }
 
   const model = env.WHISPER_MODEL || "@cf/openai/whisper-large-v3-turbo";
