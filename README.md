@@ -54,6 +54,13 @@ npm run db:migrate
 npm run deploy
 ```
 
+### Auto-deploy
+
+Merging to `main` triggers `.github/workflows/deploy.yml`, which applies any pending D1 migrations and runs `wrangler deploy`. The repository needs two GitHub Actions secrets:
+
+- `CLOUDFLARE_API_TOKEN` — API token with Workers Scripts: Edit, D1: Edit, Workers R2 Storage: Edit and Workers AI: Edit
+- `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account id
+
 Update these in `wrangler.jsonc` before deploying:
 
 | Name | Purpose |
