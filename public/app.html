@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giraffe · Studio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
+  <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="app-body">
+  <div class="app-shell app-full" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="App navigation">
+      <a class="side-brand" href="/" aria-label="Giraffe home">
+        <img src="assets/logo-mark.svg" alt="" />
+        <span>giraffe</span>
+      </a>
+      <nav class="side-nav">
+        <button class="side-item is-active" type="button" data-view="recorder">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 9a1 1 0 1 1 2 0 5 5 0 0 0 10 0 1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.07A7 7 0 0 1 5 12Z"/></svg>
+          Recorder
+        </button>
+        <button class="side-item" type="button" data-view="history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 1 0 9 9 1 1 0 0 0-1-1h-1a7 7 0 1 1-7-7V5a1 1 0 0 0 0-2Zm1 2.06A7 7 0 0 1 18.94 10H14a1 1 0 0 1-1-1V5.06Z"/></svg>
+          History
+        </button>
+        <button class="side-item" type="button" data-view="invites" id="navInvites" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2c0-2.76-3.58-5-8-5Z"/></svg>
+          Invites
+        </button>
+      </nav>
+
+      <div class="side-usage" id="usageCard" aria-label="Free tier usage">
+        <div class="usage-row">
+          <span>Today's AI</span><strong id="usageAiText">0%</strong>
+        </div>
+        <div class="usage-bar"><i id="usageAiBar" style="width:0%"></i></div>
+        <div class="usage-row">
+          <span>Storage</span><strong id="usageStorageText">0%</strong>
+        </div>
+        <div class="usage-bar"><i id="usageStorageBar" style="width:0%"></i></div>
+        <p class="usage-note">Free limits reset daily. You'll get an email at 80%.</p>
+      </div>
+
+      <div class="side-user">
+        <span class="side-avatar" id="userAvatar">G</span>
+        <div class="side-user-text">
+          <strong id="userName">…</strong>
+          <span id="userEmail"></span>
+        </div>
+        <button class="icon-btn" id="logoutBtn" type="button" aria-label="Sign out" title="Sign out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a1 1 0 0 0 0 2h7v14h-7a1 1 0 1 0 0 2h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1h-8Zm-2.3 5.3a1 1 0 0 0-1.4 0l-3 3a1 1 0 0 0 0 1.4l3 3a1 1 0 0 0 1.4-1.4L5.41 13H12a1 1 0 1 0 0-2H5.41l2.29-1.3a1 1 0 0 0 0-1.4Z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="app-main">
+      <!-- ============ RECORDER VIEW ============ -->
+      <section class="view" id="viewRecorder">
+        <header class="app-top">
+          <div class="meeting-title">
+            <div class="title-row">
+              <input id="meetingTitle" class="title-input" value="New meeting" maxlength="120" aria-label="Meeting title" />
+              <span class="status-pill" id="statusPill"><span class="pulse-dot"></span> Ready</span>
+            </div>
+            <p id="meetingSubtitle">Today</p>
+            <p class="consent-line" id="consentLine" hidden>Recording in progress — make sure everyone knows</p>
+          </div>
+          <div class="attendees">
+            <span class="privacy-chip">🔒 Private to you</span>
+          </div>
+        </header>
+
+        <div class="app-grid">
+          <!-- Recorder card -->
+          <section class="card recorder-card" aria-label="Recorder">
+            <div class="recorder-top">
+              <div>
+                <span class="card-label">Meeting recorder</span>
+                <div class="timer" id="timer">00:00</div>
+              </div>
+              <span class="live-badge" id="liveBadge"><span class="live-dot"></span> Idle</span>
+            </div>
+
+            <div class="wave-wrap">
+              <canvas id="wave" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="recorder-controls">
+              <button class="rec-btn" id="recBtn" type="button" aria-label="Start recording">
+                <svg class="icon-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 9a1 1 0 1 1 2 0 5 5 0 0 0 10 0 1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.07A7 7 0 0 1 5 12Z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5a1 1 0 0 0-1 1v12a1 1 0 1 0 2 0V6a1 1 0 0 0-1-1Zm8 0a1 1 0 0 0-1 1v12a1 1 0 1 0 2 0V6a1 1 0 0 0-1-1Z"/></svg>
+              </button>
+              <div class="rec-controls-text">
+                <strong id="recTitle">Ready when you are</strong>
+                <span id="recHint">Click the mic to start a new meeting.</span>
+              </div>
+              <button class="btn btn-small btn-ghost" id="stopBtn" type="button" disabled>End meeting</button>
+            </div>
+
+            <label class="capture-option" id="captureOptionLabel" for="shareAudio">
+              <input type="checkbox" id="shareAudio" />
+              <span class="capture-option-text">
+                <strong>Add computer audio</strong>
+                <span id="captureOptionHint">For online calls (desktop Chrome) — shares tab or system sound and labels speakers as Me / Them.</span>
+              </span>
+            </label>
+
+            <div class="lang-row">
+              <label class="lang-field">
+                <span>Speaking</span>
+                <select id="sourceLang" aria-label="Source language">
+                  <option value="en" selected>English</option>
+                  <option value="af">Afrikaans</option>
+                </select>
+              </label>
+              <button class="swap-btn" id="swapBtn" type="button" aria-label="Swap languages" title="Swap languages">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10l-2.3-2.3a1 1 0 0 1 1.4-1.4l4 4a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.4-1.4L17 9H7a1 1 0 1 1 0-2Zm10 8H7l2.3 2.3a1 1 0 0 1-1.4 1.4l-4-4a1 1 0 0 1 0-1.4l4-4a1 1 0 0 1 1.4 1.4L7 13h10a1 1 0 1 1 0 2Z"/></svg>
+              </button>
+              <label class="lang-field">
+                <span>Translate to</span>
+                <select id="targetLang" aria-label="Target language">
+                  <option value="af" selected>Afrikaans</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="mascot-tip" id="mascotTip" aria-live="polite">
+              <div class="mascot-mini" id="mascotMini" data-state="idle">
+                <img src="assets/mascot.svg" alt="" />
+                <span class="mini-effects" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+              </div>
+              <p id="tipText">Hi! I'm Giraffe. Press record and I'll start listening.</p>
+            </div>
+          </section>
+
+          <!-- Live notes card -->
+          <section class="card notes-card" aria-label="Live meeting notes">
+            <div class="notes-head">
+              <div>
+                <span class="card-label">Live notes</span>
+                <h4>Meeting summary</h4>
+              </div>
+              <span class="ai-chip" id="aiChip"><span class="sparkle">✦</span> Waiting</span>
+            </div>
+
+            <div class="notes-body" id="notesBody">
+              <div class="notes-empty" id="notesEmpty">
+                <div class="empty-lines"><span></span><span></span><span></span></div>
+                <p>Notes will rewrite themselves here as your meeting unfolds.</p>
+              </div>
+              <div class="note-group" data-group="summary" hidden>
+                <h5>Summary</h5>
+                <ul id="summaryList"></ul>
+              </div>
+              <div class="note-group" data-group="decisions" hidden>
+                <h5>Decisions</h5>
+                <ul id="decisionsList"></ul>
+              </div>
+              <div class="note-group" data-group="actions" hidden>
+                <h5>Action items</h5>
+                <ul class="actions-list" id="actionsList"></ul>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Transcript card -->
+        <section class="card transcript-card" aria-label="Live transcript">
+          <div class="transcript-head">
+            <div>
+              <span class="card-label">Live transcript</span>
+              <h4>What's being said</h4>
+            </div>
+            <div class="transcript-tools">
+              <span class="lang-pair" id="langPair">EN → AF</span>
+            </div>
+          </div>
+          <div class="transcript-body" id="transcriptBody" aria-live="polite">
+            <div class="transcript-empty" id="transcriptEmpty">
+              <img src="assets/logo-mark.svg" alt="" />
+              <p>Nothing yet — the conversation will appear here every few seconds, with live translation.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="finished-bar" id="finishedBar" hidden>
+          <span>Meeting saved — available for 7 days.</span>
+          <button class="btn btn-small btn-primary" id="openHistoryBtn" type="button">Open in History</button>
+          <button class="btn btn-small btn-ghost" id="newMeetingBtn" type="button">New meeting</button>
+        </div>
+      </section>
+
+      <!-- ============ HISTORY VIEW ============ -->
+      <section class="view" id="viewHistory" hidden>
+        <header class="app-top">
+          <div class="meeting-title">
+            <h3 class="view-title">History</h3>
+            <p>Meetings, audio and share links are deleted automatically 7 days after they end.</p>
+          </div>
+          <button class="btn btn-small btn-primary" id="newMeetingFromHistory" type="button">+ New meeting</button>
+        </header>
+
+        <div class="history-layout">
+          <div class="card history-list-card">
+            <div class="history-list" id="historyList">
+              <p class="history-empty">Loading…</p>
+            </div>
+          </div>
+          <div class="history-detail-wrap">
+            <div class="card meeting-detail-card" id="meetingDetail" hidden></div>
+            <div class="card detail-placeholder" id="detailEmpty">
+              <img src="assets/logo-mark.svg" alt="" />
+              <p>Pick a meeting from the list to see its notes, transcript, audio and share link.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INVITES VIEW ============ -->
+      <section class="view" id="viewInvites" hidden>
+        <header class="app-top">
+          <div class="meeting-title">
+            <h3 class="view-title">Invites</h3>
+            <p>Generate a single-use code for a friend or family member.</p>
+          </div>
+          <button class="btn btn-small btn-primary" id="createInviteBtn" type="button">+ New invite code</button>
+        </header>
+        <div class="card invites-card">
+          <div class="invite-list" id="inviteList">
+            <p class="history-empty">Loading…</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

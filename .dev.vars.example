@@ -1,0 +1,10 @@
+# Local development values for `wrangler dev`. Copy to `.dev.vars` (never commit).
+MOCK_AI=true
+ADMIN_EMAIL=admin@example.com
+INVITE_CODES=giraffe-dev
+ALERT_EMAIL=admin@example.com
+
+# Optional in production:
+# RESEND_API_KEY=re_...
+# INVITE_CODES=code-one,code-two
+# ALERT_WEBHOOK_URL=https://...

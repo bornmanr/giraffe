@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "giraffe",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "giraffe-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "giraffe-audio"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 * * * *"]
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "MOCK_AI": "false",
+    "ADMIN_EMAIL": "",
+    "INVITE_CODES": "",
+    "WHISPER_MODEL": "@cf/openai/whisper-large-v3-turbo",
+    "TEXT_MODEL": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "NOTES_EVERY_CHUNKS": "5",
+    "NEURON_DAILY_LIMIT": "10000",
+    "R2_LIMIT_BYTES": "10737418240",
+    "D1_LIMIT_BYTES": "524288000",
+    "ALERT_THRESHOLD": "0.8",
+    "ALERT_EMAIL": "",
+    "ALERT_FROM": "Giraffe <onboarding@resend.dev>"
+  }
+}

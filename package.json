@@ -1,0 +1,16 @@
+{
+  "name": "giraffe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Giraffe — meeting recorder, live translator and note-taker on Cloudflare Workers.",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply giraffe-db --local",
+    "db:migrate": "wrangler d1 migrations apply giraffe-db --remote",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
