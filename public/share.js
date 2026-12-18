@@ -96,6 +96,88 @@
     expiry.textContent = `This link and its meeting are automatically deleted on ${formatDate(meeting.expiresAt)}.`;
     headerCard.append(label, h1, meta, byline, expiry);
 
+    // Export & share controls (no audio on public share pages)
+    const actions = document.createElement("div");
+    actions.className = "detail-exports share-exports";
+    actions.innerHTML = `
+      <span class="export-title">📤 Export &amp; share</span>
+      <div class="export-buttons">
+        <button class="export-chip" type="button" data-export="minutes">📄 Minutes .txt</button>
+        <button class="export-chip" type="button" data-export="transcript">💬 Transcript .txt</button>
+        <button class="export-chip" type="button" data-export="pdf">📕 Download PDF</button>
+        <button class="export-chip" type="button" data-export="print">🖨️ Print / Save PDF</button>
+        <button class="export-chip" type="button" data-export="share-pdf">📤 Share PDF</button>
+        <button class="export-chip chip-whatsapp" type="button" data-export="whatsapp">🟢 WhatsApp</button>
+        <button class="export-chip" type="button" data-export="share-link">📲 Share link</button>
+      </div>
+      <p class="export-note" id="exportNote">Share PDF or the link with WhatsApp, or print / save as PDF.</p>
+    `;
+    headerCard.appendChild(actions);
+
+    const note = actions.querySelector("#exportNote");
+    const setNote = (message) => {
+      if (note) note.textContent = message;
+    };
+    const exportApi = window.GiraffeExport;
+    const shareUrl = location.href.split("#")[0];
+    actions.querySelectorAll("[data-export]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const kind = btn.getAttribute("data-export");
+        try {
+          if (kind === "minutes") {
+            exportApi.downloadMinutes(payload);
+            setNote("Minutes downloaded as text.");
+          } else if (kind === "transcript") {
+            exportApi.downloadTranscript(payload);
+            setNote("Transcript downloaded as text.");
+          } else if (kind === "pdf") {
+            exportApi.downloadPdf(payload);
+            setNote("PDF downloaded.");
+          } else if (kind === "print") {
+            if (exportApi.openPrint(payload)) {
+              setNote('Print view opened — choose "Save as PDF" on phones.');
+            } else {
+              setNote("Allow pop-ups to open the print view.");
+            }
+          } else if (kind === "share-pdf") {
+            setNote("Preparing PDF…");
+            const result = await exportApi.sharePdf(payload);
+            if (result && result.downloaded) {
+              setNote("PDF downloaded — attach it in WhatsApp.");
+            } else if (result && result.shared && !result.cancelled) {
+              setNote("PDF shared.");
+            }
+          } else if (kind === "whatsapp") {
+            const message = `📝 ${meeting.title} — shared notes from Giraffe\n${shareUrl}`;
+            const win = window.open(exportApi.whatsAppUrl(message), "_blank", "noopener");
+            if (!win) location.href = exportApi.whatsAppUrl(message);
+          } else if (kind === "share-link") {
+            if (navigator.share) {
+              try {
+                await navigator.share({
+                  title: `${meeting.title} — Giraffe notes`,
+                  text: "Shared meeting notes from Giraffe",
+                  url: shareUrl,
+                });
+                setNote("Link shared.");
+                return;
+              } catch (err) {
+                if (err && err.name === "AbortError") return;
+              }
+            }
+            try {
+              await navigator.clipboard.writeText(shareUrl);
+              setNote("Link copied — paste it in WhatsApp.");
+            } catch {
+              setNote("Copy the page link from the address bar to share it.");
+            }
+          }
+        } catch (err) {
+          setNote(err.message || "Something went wrong. Please try again.");
+        }
+      });
+    });
+
     const grid = document.createElement("div");
     grid.className = "share-grid";
 
