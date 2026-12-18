@@ -847,3 +847,66 @@
   .recorder-controls .rec-actions { width: 100%; justify-content: flex-end; }
   .recorder-controls .rec-actions .btn { margin-left: 0; }
 }
+
+/* ---------------- Export & share controls ---------------- */
+.detail-exports {
+  background: #FFF9E8;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.export-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.export-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.export-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.79rem;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 5px 12px -10px rgba(120, 70, 20, 0.5);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+.export-chip:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  border-color: #FFD65E;
+  background: #FFF9E8;
+}
+.export-chip:active { transform: translateY(0) scale(0.98); }
+.export-chip.chip-whatsapp {
+  border-color: #A8E6C1;
+  background: #F1FFF6;
+  color: #1E6B45;
+}
+.export-chip.chip-whatsapp:hover { background: #E1F8EA; border-color: #7FD6A2; }
+.export-note {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.share-exports { margin-top: 16px; }
+.share-exports .export-note { min-height: 1.1em; }
+@media (max-width: 560px) {
+  .export-chip { padding: 7px 11px; font-size: 0.75rem; }
+}

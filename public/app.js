@@ -1334,6 +1334,24 @@
         <button class="btn btn-small btn-ghost danger-btn" type="button" id="deleteMeetingBtn">Delete</button>
       </div>
       <div class="detail-audio" id="detailAudio"></div>
+      <div class="detail-exports" id="detailExports">
+        <span class="export-title">📤 Export &amp; share</span>
+        <div class="export-buttons">
+          <button class="export-chip" type="button" id="exportMinutesBtn">📄 Minutes .txt</button>
+          <button class="export-chip" type="button" id="exportTranscriptBtn">💬 Transcript .txt</button>
+          <button class="export-chip" type="button" id="exportPdfBtn">📕 Download PDF</button>
+          <button class="export-chip" type="button" id="printPdfBtn">🖨️ Print / Save PDF</button>
+          <button class="export-chip" type="button" id="sharePdfBtn">📤 Share PDF</button>
+          <button class="export-chip chip-whatsapp" type="button" id="whatsAppBtn">🟢 WhatsApp</button>
+          <button class="export-chip" type="button" id="shareAllBtn">📲 Share…</button>
+          ${
+            meeting.hasAudio
+              ? '<button class="export-chip" type="button" id="downloadAudioBtn">🎙️ Download audio</button><button class="export-chip" type="button" id="shareAudioBtn">🎙️ Share audio</button>'
+              : ""
+          }
+        </div>
+        <p class="export-note">Share PDF / audio opens your phone's share sheet when supported (pick WhatsApp); otherwise the file downloads so you can attach it. Audio is available for 7 days.</p>
+      </div>
       <div class="detail-share" id="detailShare"></div>
       <div class="detail-section">
         <h4>Notes</h4>
@@ -1378,9 +1396,6 @@
           <button class="btn btn-small btn-ghost" type="button" id="revokeShareBtn">Revoke</button>
         </div>
         <p class="share-note">Anyone with this link can read the notes, transcript and translations. No audio. The link stops working when the meeting is deleted.</p>
-        <div class="share-row share-row-muted">
-          <button class="btn btn-small btn-ghost" type="button" id="downloadBtn">Download .txt</button>
-        </div>
       `;
       const input = shareWrap.querySelector("#shareLinkInput");
       input.value = shareUrl;
@@ -1429,11 +1444,8 @@
       });
     }
 
-    // Download .txt (available for completed meetings via share row, or always append fallback)
-    const downloadBtn = shareWrap.querySelector("#downloadBtn");
-    if (downloadBtn) {
-      downloadBtn.addEventListener("click", () => downloadMeetingText(data));
-    }
+    // Export & share controls
+    wireExportControls(el.meetingDetail, data);
 
     // Delete
     el.meetingDetail.querySelector("#deleteMeetingBtn").addEventListener("click", async () => {
@@ -1467,48 +1479,175 @@
     }
   }
 
-  function downloadMeetingText(data) {
-    const { meeting, notes, segments } = data;
-    const lines = [];
-    lines.push(meeting.title);
-    lines.push(formatDate(meeting.startedAt) + " · " + formatDuration(meeting.durationMs));
-    lines.push("");
-    const n = normalizeNotesClient(notes);
-    if (n.summary.length) {
-      lines.push("SUMMARY");
-      n.summary.forEach((s) => lines.push("- " + s));
-      lines.push("");
+  // ---------------- Export & share ----------------
+  const X = () => window.GiraffeExport;
+
+  function audioExtFor(mime) {
+    const m = String(mime || "").toLowerCase();
+    if (m.includes("mp4") || m.includes("m4a")) return "m4a";
+    if (m.includes("ogg")) return "ogg";
+    if (m.includes("mpeg") || m.includes("mp3")) return "mp3";
+    if (m.includes("wav")) return "wav";
+    return "webm";
+  }
+
+  async function fetchMeetingAudioBlob(meeting) {
+    const url = meeting.audioUrl || `/api/meetings/${meeting.id}/audio`;
+    const res = await fetch(url, { credentials: "same-origin" });
+    if (!res.ok) throw new Error("Could not load the recording.");
+    const blob = await res.blob();
+    if (!blob.size) throw new Error("The recording is empty.");
+    return { blob, ext: audioExtFor(blob.type || "audio/webm") };
+  }
+
+  async function ensureShareUrlForMeeting(meeting, data) {
+    if (meeting.share?.url) return location.origin + meeting.share.url;
+    const res = await api(`/api/meetings/${meeting.id}/share`, { method: "POST" });
+    meeting.share = res.share;
+    if (data) renderMeetingDetail(data);
+    return location.origin + res.share.url;
+  }
+
+  async function shareOnWhatsApp(meeting, data) {
+    try {
+      const url = await ensureShareUrlForMeeting(meeting, data);
+      const message = `📝 ${meeting.title} — shared notes from Giraffe\n${url}`;
+      const wa = X().whatsAppUrl(message);
+      const win = window.open(wa, "_blank", "noopener");
+      if (!win) location.href = wa;
+    } catch (err) {
+      showToast(err.message || "Could not open WhatsApp.");
     }
-    if (n.decisions.length) {
-      lines.push("DECISIONS");
-      n.decisions.forEach((s) => lines.push("- " + s));
-      lines.push("");
+  }
+
+  async function downloadMeetingAudio(data) {
+    try {
+      showToast("Preparing audio…", 1200);
+      const { blob, ext } = await fetchMeetingAudioBlob(data.meeting);
+      const filename = X().safeFilename(data.meeting.title, "meeting-audio", ext);
+      X().downloadBlob(blob, filename);
+      showToast("Audio downloaded.");
+    } catch (err) {
+      showToast(err.message || "Could not download the audio.");
     }
-    if (n.actions.length) {
-      lines.push("ACTION ITEMS");
-      n.actions.forEach((a) =>
-        lines.push("- " + (a.owner ? `[${a.owner}] ` : "") + a.text + (a.due ? ` (${a.due})` : ""))
-      );
-      lines.push("");
+  }
+
+  async function shareMeetingAudio(data) {
+    const { meeting } = data;
+    try {
+      showToast("Preparing audio to share…", 1400);
+      const { blob, ext } = await fetchMeetingAudioBlob(meeting);
+      const filename = X().safeFilename(meeting.title, "meeting-audio", ext);
+      const file = new File([blob], filename, { type: blob.type || "audio/webm" });
+      if (X().canShareFile(file)) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: meeting.title,
+            text: `🎙️ Recording — ${meeting.title}`,
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      X().downloadBlob(blob, filename);
+      showToast("Audio downloaded — attach it in WhatsApp.");
+    } catch (err) {
+      showToast(err.message || "Could not share the audio.");
     }
-    lines.push("TRANSCRIPT");
-    for (const seg of segments) {
-      const meta = SPEAKER_META[seg.speaker] || SPEAKER_META.speaker;
-      lines.push(`[${formatClock(seg.startMs || 0)}] ${meta.label}: ${seg.text}`);
-      if (seg.translation) lines.push(`    ↳ ${seg.translation}`);
+  }
+
+  async function shareMeetingPdf(data) {
+    try {
+      showToast("Preparing PDF…", 1200);
+      const result = await X().sharePdf(data);
+      if (result && result.downloaded) showToast("PDF downloaded — attach it in WhatsApp.");
+    } catch (err) {
+      showToast(err.message || "Could not share the PDF.");
     }
-    lines.push("");
-    lines.push(`Saved from Giraffe · auto-deletes ${formatDate(meeting.expiresAt)}`);
-    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const safeTitle = meeting.title.replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "").toLowerCase() || "meeting";
-    a.href = url;
-    a.download = `${safeTitle}-notes.txt`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  async function shareAllMeetingFiles(data) {
+    const { meeting } = data;
+    try {
+      const files = [
+        new File(
+          [new Blob([X().minutesText(data)], { type: "text/plain;charset=utf-8" })],
+          X().safeFilename(meeting.title, "minutes", "txt"),
+          { type: "text/plain" }
+        ),
+        new File(
+          [new Blob([X().transcriptText(data)], { type: "text/plain;charset=utf-8" })],
+          X().safeFilename(meeting.title, "transcript", "txt"),
+          { type: "text/plain" }
+        ),
+        new File([X().pdfBlob(data)], X().pdfFilename(data), { type: "application/pdf" }),
+      ];
+      if (meeting.hasAudio) {
+        try {
+          const { blob, ext } = await fetchMeetingAudioBlob(meeting);
+          files.push(
+            new File([blob], X().safeFilename(meeting.title, "meeting-audio", ext), {
+              type: blob.type || "audio/webm",
+            })
+          );
+        } catch {}
+      }
+      if (navigator.canShare && navigator.share) {
+        let canShareFiles = false;
+        try {
+          canShareFiles = navigator.canShare({ files });
+        } catch {}
+        if (canShareFiles) {
+          try {
+            await navigator.share({
+              files,
+              title: meeting.title,
+              text: `Giraffe notes — ${meeting.title}`,
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+      }
+      X().downloadMinutes(data);
+      X().downloadTranscript(data);
+      X().downloadPdf(data);
+      showToast("Files downloaded — attach them in WhatsApp.");
+    } catch (err) {
+      showToast(err.message || "Could not share the files.");
+    }
+  }
+
+  function wireExportControls(root, data) {
+    const { meeting } = data;
+    const on = (id, handler) => {
+      const btn = root.querySelector(`#${id}`);
+      if (btn) btn.addEventListener("click", handler);
+    };
+    on("exportMinutesBtn", () => {
+      X().downloadMinutes(data);
+      showToast("Minutes downloaded as text.");
+    });
+    on("exportTranscriptBtn", () => {
+      X().downloadTranscript(data);
+      showToast("Transcript downloaded as text.");
+    });
+    on("exportPdfBtn", () => {
+      X().downloadPdf(data);
+      showToast("PDF downloaded.");
+    });
+    on("printPdfBtn", () => {
+      if (X().openPrint(data)) showToast('Print view opened — choose "Save as PDF" on phones.');
+      else showToast("Allow pop-ups so Giraffe can open the print view.");
+    });
+    on("sharePdfBtn", () => shareMeetingPdf(data));
+    on("whatsAppBtn", () => shareOnWhatsApp(meeting, data));
+    on("shareAllBtn", () => shareAllMeetingFiles(data));
+    on("downloadAudioBtn", () => downloadMeetingAudio(data));
+    on("shareAudioBtn", () => shareMeetingAudio(data));
   }
 
   // ---------------- Invites ----------------
